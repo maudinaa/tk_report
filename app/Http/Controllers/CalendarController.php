@@ -10,15 +10,40 @@ class CalendarController extends Controller
 {
     public function index()
     {
-        // Ambil data catatan milik guru yang sedang login
-        $events = CalendarEvent::where('user_id', Auth::id())->get()->map(function($e) {
-            return [
-                'id' => $e->id,
-                'title' => $e->title,
-                'start' => $e->date,
-                'color' => $e->color
-            ];
-        });
+        $user = Auth::user();
+        
+        if ($user->role === 'admin') {
+            // Admin melihat SEMUA catatan dari SEMUA guru
+            $events = CalendarEvent::with('user')->get()->map(function($e) {
+                $isMine = $e->user_id === Auth::id();
+                $teacherName = $e->user->name ?? 'Unknown';
+                
+                return [
+                    'id' => $e->id,
+                    'title' => $isMine ? '[SAYA] ' . $e->title : '[' . $teacherName . '] ' . $e->title,
+                    'start' => $e->date,
+                    'color' => $isMine ? '#e74a3b' : '#36b9cc', // Merah untuk Admin, Biru untuk Guru
+                    'is_mine' => $isMine
+                ];
+            });
+        } else {
+            // Guru hanya melihat catatannya sendiri DAN catatan dari Admin (Global)
+            $events = CalendarEvent::where('user_id', Auth::id())
+                ->orWhereHas('user', function($query) {
+                    $query->where('role', 'admin');
+                })
+                ->get()
+                ->map(function($e) {
+                    $isAdminEvent = $e->user->role === 'admin';
+                    return [
+                        'id' => $e->id,
+                        'title' => $isAdminEvent ? '[PENGUMUMAN] ' . $e->title : $e->title,
+                        'start' => $e->date,
+                        'color' => $isAdminEvent ? '#e74a3b' : $e->color,
+                        'is_mine' => $e->user_id === Auth::id()
+                    ];
+                });
+        }
 
         return view('calendar.index', compact('events'));
     }
@@ -43,7 +68,13 @@ class CalendarController extends Controller
 
     public function destroy($id)
     {
-        $event = CalendarEvent::where('user_id', Auth::id())->findOrFail($id);
+        // Admin bisa menghapus catatan siapa saja. Guru hanya catatannya sendiri.
+        if (Auth::user()->role === 'admin') {
+            $event = CalendarEvent::findOrFail($id);
+        } else {
+            $event = CalendarEvent::where('user_id', Auth::id())->findOrFail($id);
+        }
+        
         $event->delete();
 
         return redirect()->route('calendar.index')->with('success', 'Catatan berhasil dihapus!');

@@ -32,10 +32,11 @@
                             <th width="5%" class="text-center">No</th>
                             <th width="10%" class="text-center">Foto</th>
                             <th width="15%">NIS</th>
-                            <th width="25%">Nama</th>
-                            <th width="10%">Kelas</th>
-                            <th width="25%">Alamat</th>
-                            <th width="10%" class="text-center">Operasi</th>
+                             <th width="20%">Nama</th>
+                             <th width="10%">Kelas</th>
+                             <th width="5%" class="text-center">J.K</th>
+                             <th width="20%">Alamat</th>
+                             <th width="15%" class="text-center">Operasi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -50,14 +51,18 @@
                                     @endif
                                 </td>
                                 <td>{{ $student->nis }}</td>
-                                <td class="fw-bold">{{ $student->nama }}</td>
-                                <td>{{ $student->kelas }}</td>
-                                <td>{{ $student->alamat }}</td>
+                                 <td class="fw-bold">{{ $student->nama }}</td>
+                                 <td>{{ $student->kelas }}</td>
+                                 <td class="text-center">{{ $student->jenis_kelamin }}</td>
+                                 <td>{{ $student->alamat }}</td>
                                 <td class="text-center">
-                                    <div class="d-flex justify-content-center gap-2">
-                                        <a href="{{ route('students.edit', $student->id) }}" class="btn btn-warning btn-sm text-white" title="Edit">
-                                            <i class="fas fa-pencil-alt"></i>
-                                        </a>
+                                     <div class="d-flex justify-content-center gap-2">
+                                         <a href="{{ route('students.show', $student->id) }}" class="btn btn-info btn-sm text-white" title="Detail Profil">
+                                             <i class="fas fa-eye"></i>
+                                         </a>
+                                         <a href="{{ route('students.edit', $student->id) }}" class="btn btn-warning btn-sm text-white" title="Edit">
+                                             <i class="fas fa-pencil-alt"></i>
+                                         </a>
 
                                         <form action="{{ route('students.destroy', $student->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data siswa ini?');">
                                             @csrf

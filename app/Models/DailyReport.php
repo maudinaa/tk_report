@@ -9,17 +9,28 @@ class DailyReport extends Model
 {
     use HasFactory;
 
+    // Pastikan nama kolom di sini sama dengan yang ada di database dan controller
     protected $fillable = [
         'student_id',
         'tanggal',
-        'foto_kegiatan_path',
         'kegiatan',
         'menu_makan',
+        'foto_kegiatan_path', 
+        'video_kegiatan_path',
     ];
 
-    // Relasi balik ke Siswa
+    /**
+     * Relasi ke Model Student
+     * Ini yang bertugas mengambil Nama dan Foto Siswa dari tabel students
+     */
+    public function comments()
+    {
+        return $this->hasMany(DailyReportComment::class);
+    }
+
     public function student()
     {
-        return $this->belongsTo(Student::class);
+        // Kita tambahkan 'student_id' secara eksplisit agar Laravel tidak bingung
+        return $this->belongsTo(Student::class, 'student_id');
     }
 }

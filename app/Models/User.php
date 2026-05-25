@@ -19,13 +19,18 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'username', // Jika sebelumnya ada username
+        'username',
         'email',
         'password',
+        'google_id',     
+        'tempat_lahir',
+        'tanggal_lahir',
+        'agama',
         'nip',
         'no_hp',
         'alamat',
         'foto_profil',
+        'role',
     ];
 
     /**
@@ -47,4 +52,14 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function students()
+    {
+        return $this->hasMany(Student::class);
+    }
+
+    public function calendarEvents()
+    {
+        return $this->hasMany(CalendarEvent::class);
+    }
 }

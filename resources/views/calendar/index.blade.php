@@ -92,6 +92,7 @@
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'dayGridMonth',
             locale: 'id',
+            contentHeight: 'auto',
             headerToolbar: {
                 left: 'prev,next today',
                 center: 'title',
@@ -113,11 +114,19 @@
 
             // FUNGSI SAAT CATATAN DIKLIK (Hapus Catatan)
             eventClick: function(info) {
-                document.getElementById('deleteNoteTitle').innerText = info.event.title;
-                // Sesuaikan URL form action untuk hapus data
-                document.getElementById('deleteNoteForm').action = '/calendar/' + info.event.id; 
-                var deleteModal = new bootstrap.Modal(document.getElementById('deleteNoteModal'));
-                deleteModal.show();
+                // Ambil properti kustom is_mine dari event
+                var isMine = info.event.extendedProps.is_mine;
+                var userRole = "{{ Auth::user()->role }}";
+
+                // Admin bisa hapus semua, Guru hanya bisa hapus miliknya sendiri
+                if (userRole === 'admin' || isMine) {
+                    document.getElementById('deleteNoteTitle').innerText = info.event.title;
+                    document.getElementById('deleteNoteForm').action = '/calendar/' + info.event.id; 
+                    var deleteModal = new bootstrap.Modal(document.getElementById('deleteNoteModal'));
+                    deleteModal.show();
+                } else {
+                    alert('Anda tidak memiliki izin untuk menghapus catatan global dari Admin.');
+                }
             }
         });
         calendar.render();

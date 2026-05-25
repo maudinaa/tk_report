@@ -6,6 +6,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -63,7 +66,6 @@ class AuthController extends Controller
         return redirect('/login');
     }
 
-    // === FITUR BARU: GANTI PASSWORD ===
     public function showChangePasswordForm()
     {
         return view('auth.change_password');
@@ -71,10 +73,8 @@ class AuthController extends Controller
 
     public function updatePassword(Request $request)
     {
-        // Validasi input sesuai permintaan (minimal 6 karakter)
         $request->validate([
             'current_password' => 'required',
-            // 'confirmed' otomatis akan mengecek input bernama 'new_password_confirmation'
             'new_password' => 'required|string|min:6|confirmed', 
         ], [
             'new_password.min' => 'Kata sandi baru minimal harus 6 karakter.',
@@ -83,19 +83,14 @@ class AuthController extends Controller
             'new_password.required' => 'Kata sandi baru wajib diisi.'
         ]);
 
-        // Cek apakah password lama yang dimasukkan sudah benar
         if (!Hash::check($request->current_password, Auth::user()->password)) {
             return back()->withErrors(['current_password' => 'Kata sandi saat ini yang Anda masukkan salah.']);
         }
 
-        // Update password di database
         $user = Auth::user();
         $user->password = Hash::make($request->new_password);
         $user->save();
 
-        // Fitur tambahan: Jika opsi logout dari perangkat lain dicentang
-        // Karena ini environment lokal, kita logout saja user secara penuh dan minta login ulang 
-        // sebagai simulasi keamanan terbaik setelah ganti password.
         if ($request->has('logout_others')) {
             Auth::logout();
             $request->session()->invalidate();
@@ -104,5 +99,55 @@ class AuthController extends Controller
         }
 
         return back()->with('success', 'Kata sandi berhasil diubah!');
+    }
+
+    // ==========================================
+    // FITUR GOOGLE LOGIN (OAUTH)
+    // ==========================================
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleCallback()
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+            
+            // Mencari user berdasarkan google_id
+            $user = User::where('google_id', $googleUser->id)->first();
+            
+            if (!$user) {
+                // Mencari user berdasarkan email jika google_id belum ada
+                $user = User::where('email', $googleUser->email)->first();
+                
+                if ($user) {
+                    $user->update([
+                        'google_id' => $googleUser->id
+                    ]);
+                } else {
+                    $generatedUsername = explode('@', $googleUser->email)[0] . random_int(100, 999);
+                    
+                    $user = User::create([
+                        'name' => $googleUser->name,
+                        'email' => $googleUser->email,
+                        'username' => $generatedUsername,
+                        'google_id' => $googleUser->id,
+                        'password' => Hash::make(Str::random(16)), 
+                    ]);
+                }
+            }
+            
+            Auth::login($user);
+            return redirect()->route('dashboard');
+
+        } catch (\Exception $e) {
+            // Mencatat error asli ke dalam file log Laravel (storage/logs/laravel.log)
+            Log::error('Google Login Error: ' . $e->getMessage());
+            
+            // Mengembalikan user ke halaman login dengan pesan yang rapi
+            return redirect()->route('login')->with('error', 'Terjadi kesalahan sistem saat memproses login Google. Silakan coba lagi.');
+        }
     }
 }

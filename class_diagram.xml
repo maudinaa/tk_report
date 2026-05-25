@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Class Diagram - TK Report">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== CLASS: User ===== -->
+        <mxCell id="cls_user" value="User" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="220" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_attr" value="- id: bigint (PK)&#xa;- name: string&#xa;- username: string&#xa;- email: string&#xa;- password: string (hidden)&#xa;- google_id: string&#xa;- tempat_lahir: string&#xa;- tanggal_lahir: date&#xa;- agama: string&#xa;- nip: string&#xa;- no_hp: string&#xa;- alamat: text&#xa;- foto_profil: string&#xa;- role: enum(admin,guru)&#xa;- remember_token: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_user">
+          <mxGeometry y="26" width="220" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_user">
+          <mxGeometry y="220" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_method" value="+ students(): HasMany&#xa;+ calendarEvents(): HasMany" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_user">
+          <mxGeometry y="230" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CLASS: Student ===== -->
+        <mxCell id="cls_student" value="Student" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="340" y="120" width="220" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_student_attr" value="- id: bigint (PK)&#xa;- user_id: bigint (FK)&#xa;- nis: string&#xa;- nama: string&#xa;- tanggal_lahir: date&#xa;- kelas: string&#xa;- foto_path: string&#xa;- alamat: text&#xa;- jenis_kelamin: enum" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_student">
+          <mxGeometry y="26" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_student_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_student">
+          <mxGeometry y="196" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_student_method" value="+ user(): BelongsTo&#xa;+ dailyReports(): HasMany&#xa;+ weeklyReports(): HasMany" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_student">
+          <mxGeometry y="206" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CLASS: DailyReport ===== -->
+        <mxCell id="cls_daily" value="DailyReport" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="640" y="40" width="220" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_daily_attr" value="- id: bigint (PK)&#xa;- student_id: bigint (FK)&#xa;- tanggal: date&#xa;- kegiatan: text&#xa;- menu_makan: text&#xa;- foto_kegiatan_path: string&#xa;- video_kegiatan_path: string&#xa;- created_at: timestamp&#xa;- updated_at: timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_daily">
+          <mxGeometry y="26" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_daily_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_daily">
+          <mxGeometry y="196" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_daily_method" value="+ student(): BelongsTo&#xa;+ comments(): HasMany" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_daily">
+          <mxGeometry y="206" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CLASS: WeeklyReport ===== -->
+        <mxCell id="cls_weekly" value="WeeklyReport" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="640" y="360" width="220" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_weekly_attr" value="- id: bigint (PK)&#xa;- student_id: bigint (FK)&#xa;- tanggal_awal_minggu: date&#xa;- tanggal_akhir_minggu: date&#xa;- rangkuman_kegiatan: text&#xa;- progress_score: integer&#xa;- ttd_digital_path: string&#xa;- tema: string&#xa;- subtema: string&#xa;- semester: integer&#xa;- minggu_ke: integer&#xa;- uraian_laporan: text&#xa;- nilai_agama: string&#xa;- jati_diri: string&#xa;- dasar_literasi: string&#xa;- masukan_guru: text" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_weekly">
+          <mxGeometry y="26" width="220" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_weekly_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_weekly">
+          <mxGeometry y="296" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_weekly_method" value="+ student(): BelongsTo&#xa;+ comments(): HasMany" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_weekly">
+          <mxGeometry y="306" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CLASS: DailyReportComment ===== -->
+        <mxCell id="cls_dcomment" value="DailyReportComment" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="940" y="40" width="220" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_dcomment_attr" value="- id: bigint (PK)&#xa;- daily_report_id: bigint (FK)&#xa;- student_id: bigint (FK)&#xa;- user_id: bigint (FK, nullable)&#xa;- message: text&#xa;- is_read: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_dcomment">
+          <mxGeometry y="26" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_dcomment_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_dcomment">
+          <mxGeometry y="166" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_dcomment_method" value="+ dailyReport(): BelongsTo&#xa;+ student(): BelongsTo&#xa;+ user(): BelongsTo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_dcomment">
+          <mxGeometry y="176" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CLASS: WeeklyReportComment ===== -->
+        <mxCell id="cls_wcomment" value="WeeklyReportComment" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="940" y="360" width="220" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_wcomment_attr" value="- id: bigint (PK)&#xa;- weekly_report_id: bigint (FK)&#xa;- student_id: bigint (FK)&#xa;- user_id: bigint (FK, nullable)&#xa;- message: text&#xa;- is_read: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=top;" vertex="1" parent="cls_wcomment">
+          <mxGeometry y="26" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_wcomment_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_wcomment">
+          <mxGeometry y="166" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_wcomment_method" value="+ weeklyReport(): BelongsTo&#xa;+ student(): BelongsTo&#xa;+ user(): BelongsTo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_wcomment">
+          <mxGeometry y="176" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CLASS: CalendarEvent ===== -->
+        <mxCell id="cls_calendar" value="CalendarEvent" style="swimlane;fontStyle=1;align=center;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="560" width="220" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_calendar_attr" value="- id: bigint (PK)&#xa;- user_id: bigint (FK)&#xa;- title: string&#xa;- start_date: datetime&#xa;- end_date: datetime&#xa;- description: text&#xa;- color: string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_calendar">
+          <mxGeometry y="26" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_calendar_sep" value="" style="line;strokeColor=inherit;fillColor=none;" vertex="1" parent="cls_calendar">
+          <mxGeometry y="166" width="220" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_calendar_method" value="+ user(): BelongsTo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="cls_calendar">
+          <mxGeometry y="176" width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ===== RELATIONSHIPS ===== -->
+        <!-- User hasMany Student (1..*) -->
+        <mxCell id="rel1" value="" style="endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="cls_user" target="cls_student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1_lbl" value="1..*&#xa;teaches" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel1"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- Student hasMany DailyReport (1..*) -->
+        <mxCell id="rel2" value="" style="endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=1;exitY=0.3;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="cls_student" target="cls_daily">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2_lbl" value="1..*&#xa;has" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel2"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- Student hasMany WeeklyReport (1..*) -->
+        <mxCell id="rel3" value="" style="endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=1;exitY=0.7;entryX=0;entryY=0.3;html=1;" edge="1" parent="1" source="cls_student" target="cls_weekly">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3_lbl" value="1..*&#xa;has" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel3"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- DailyReport hasMany DailyReportComment (1..*) -->
+        <mxCell id="rel4" value="" style="endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="cls_daily" target="cls_dcomment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4_lbl" value="1..*&#xa;receives" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel4"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- WeeklyReport hasMany WeeklyReportComment (1..*) -->
+        <mxCell id="rel5" value="" style="endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="cls_weekly" target="cls_wcomment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5_lbl" value="1..*&#xa;receives" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel5"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- User hasMany CalendarEvent (1..*) -->
+        <mxCell id="rel6" value="" style="endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" edge="1" parent="1" source="cls_user" target="cls_calendar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6_lbl" value="1..*&#xa;creates" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel6"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- DailyReportComment belongsTo User (nullable) -->
+        <mxCell id="rel7" value="" style="endArrow=ERmandOne;startArrow=ERzeroToMany;exitX=0;exitY=0.3;entryX=1;entryY=0.2;html=1;dashed=1;" edge="1" parent="1" source="cls_dcomment" target="cls_user">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="910" y="90"/><mxPoint x="300" y="90"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="rel7_lbl" value="user_id (nullable)&#xa;= parent jika null" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="rel7"><mxGeometry x="-0.3" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -5,49 +5,75 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    // Menampilkan halaman profil
     public function index()
     {
         $user = Auth::user();
         return view('profile.index', compact('user'));
     }
 
-    // Memproses update data profil
+    // INI BAGIAN YANG DITAMBAHKAN (Untuk menampilkan halaman Gambar 2)
+    public function edit()
+    {
+        $user = Auth::user();
+        return view('profile.edit', compact('user'));
+    }
+
+    // INI VERSI UPDATE YANG SUDAH LENGKAP (Menyimpan NIP, Alamat, dll)
     public function update(Request $request)
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
 
+        // 1. Validasi Lengkap (Nama, Email, dan Foto Maks 1MB)
         $request->validate([
             'name' => 'required|string|max:255',
-            // Validasi email agar unique, KECUALI untuk email user ini sendiri
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
-            'nip' => 'nullable|string|max:50',
-            'no_hp' => 'nullable|string|max:20',
+            'nip' => 'nullable|string',
+            'tempat_lahir' => 'nullable|string',
+            'tanggal_lahir' => 'nullable|date',
+            'agama' => 'nullable|string',
+            'no_hp' => 'nullable|string',
             'alamat' => 'nullable|string',
-            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg|max:2048', // Maksimal 2MB
+            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg|max:1024',
+        ], [
+            'foto_profil.max' => 'Ukuran foto profil tidak boleh lebih dari 1 MB.',
+            'foto_profil.image' => 'File yang diupload harus berupa gambar.',
         ]);
 
-        // Handle upload foto profil
+        // 2. Simpan semua data teks ke database
+        // fill() otomatis mengisi kolom yang namanya sama dengan inputan form
+        $user->fill($request->except('foto_profil'));
+
+        // 3. Logika Upload Foto (Hapus yang lama, simpan yang baru)
         if ($request->hasFile('foto_profil')) {
-            // Hapus foto lama jika ada
             if ($user->foto_profil && Storage::disk('public')->exists($user->foto_profil)) {
                 Storage::disk('public')->delete($user->foto_profil);
             }
-            $user->foto_profil = $request->file('foto_profil')->store('profile_photos', 'public');
+
+            $path = $request->file('foto_profil')->store('profiles', 'public');
+            $user->foto_profil = $path;
         }
 
-        // Update data lainnya
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->nip = $request->nip;
-        $user->no_hp = $request->no_hp;
-        $user->alamat = $request->alamat;
         $user->save();
 
-        return redirect()->route('profile.index')->with('success', 'Profil berhasil diperbarui!');
+        return redirect()->route('profile.index')->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    // Hapus foto profil
+    public function deletePhoto()
+    {
+        $user = Auth::user();
+
+        if ($user->foto_profil && Storage::disk('public')->exists($user->foto_profil)) {
+            Storage::disk('public')->delete($user->foto_profil);
+        }
+
+        $user->foto_profil = null;
+        $user->save();
+
+        return redirect()->route('profile.index')->with('success', 'Foto profil berhasil dihapus.');
     }
 }

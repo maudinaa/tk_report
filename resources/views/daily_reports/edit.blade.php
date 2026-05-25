@@ -35,6 +35,14 @@
                     </div>
                 </div>
 
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold"><i class="fab fa-google-drive text-primary me-1"></i> Link Video (Drive/YouTube)</label>
+                        <input type="url" name="video_kegiatan_url" class="form-control" value="{{ old('video_kegiatan_url', $report->video_kegiatan_path) }}" placeholder="https://drive.google.com/file/d/xxxx">
+                        <small class="text-muted">Kosongkan jika tidak ada video. Pastikan link Drive bisa diakses publik.</small>
+                    </div>
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label fw-bold">Detail Kegiatan</label>
                     <textarea class="form-control" name="kegiatan" rows="4" required>{{ old('kegiatan', $report->kegiatan) }}</textarea>

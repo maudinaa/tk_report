@@ -21,11 +21,17 @@ class WeeklyReport extends Model
         'subtema',
         'semester',
         'minggu_ke',
+        'uraian_laporan',
         'nilai_agama',
         'jati_diri',
         'dasar_literasi',
         'masukan_guru',
     ];
+
+    public function comments()
+    {
+        return $this->hasMany(WeeklyReportComment::class);
+    }
 
     public function student()
     {

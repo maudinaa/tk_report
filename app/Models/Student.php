@@ -11,17 +11,31 @@ class Student extends Model
 
     // Kolom yang boleh diisi (Mass Assignment)
     protected $fillable = [
-        'user_id',
-        'nis',
-        'nama',
-        'kelas',
+        'user_id', 
+        'nis', 
+        'nama', 
+        'tanggal_lahir', 
+        'kelas', 
+        'foto_path', 
         'alamat',
-        'foto_path',
+        'jenis_kelamin'
     ];
 
     // Relasi ke User (Guru)
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    // Relasi ke Laporan Harian
+    public function dailyReports()
+    {
+        return $this->hasMany(DailyReport::class);
+    }
+
+    // Relasi ke Laporan Mingguan
+    public function weeklyReports()
+    {
+        return $this->hasMany(WeeklyReport::class);
     }
 }

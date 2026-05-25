@@ -27,7 +27,7 @@
                             <div class="input-group">
                                 <input type="password" id="current_password" name="current_password" class="form-control form-control-lg @error('current_password') is-invalid @enderror" placeholder="Kata sandi saat ini" required>
                                 <button class="btn btn-outline-secondary toggle-password" type="button" data-target="current_password">
-                                    <i class="fas fa-eye-slash"></i>
+                                    <i class="fas fa-eye"></i>
                                 </button>
                                 @error('current_password')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -97,12 +97,12 @@
                 // Toggle logic
                 if (inputElement.type === 'password') {
                     inputElement.type = 'text';
-                    iconElement.classList.remove('fa-eye-slash');
-                    iconElement.classList.add('fa-eye'); // Ganti ikon menjadi mata terbuka
+                    iconElement.classList.remove('fa-eye');
+                    iconElement.classList.add('fa-eye-slash');
                 } else {
                     inputElement.type = 'password';
-                    iconElement.classList.remove('fa-eye');
-                    iconElement.classList.add('fa-eye-slash'); // Ganti ikon menjadi mata dicoret
+                    iconElement.classList.remove('fa-eye-slash');
+                    iconElement.classList.add('fa-eye');
                 }
             });
         });

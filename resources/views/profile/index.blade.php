@@ -13,68 +13,72 @@
             @endif
 
             <div class="card shadow-sm border-0 rounded-3 mb-4">
-                <div class="card-header bg-white py-3 fw-bold">
-                    <i class="fas fa-user-circle me-1 text-primary"></i> Profil Saya
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center fw-bold">
+                    <span><i class="fas fa-user-circle me-1 text-primary"></i> Detail Profil</span>
+                    <a href="{{ route('profile.edit') }}" class="btn btn-primary btn-sm px-3 fw-bold">
+                        <i class="fas fa-edit me-1"></i> Edit Profil
+                    </a>
                 </div>
-                <div class="card-body p-4">
-                    <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        @method('PUT')
-
-                        <div class="row">
-                            <div class="col-md-4 text-center mb-4 mb-md-0">
-                                <div class="mb-3">
-                                    @if($user->foto_profil)
-                                        <img src="{{ asset('storage/' . $user->foto_profil) }}" alt="Foto Profil" class="rounded-circle img-thumbnail shadow-sm" style="width: 150px; height: 150px; object-fit: cover;">
-                                    @else
-                                        <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&size=150&background=0D8ABC&color=fff" alt="Avatar" class="rounded-circle shadow-sm">
-                                    @endif
-                                </div>
-                                <label for="foto_profil" class="form-label small fw-bold text-muted">Ganti Foto Profil</label>
-                                <input class="form-control form-control-sm @error('foto_profil') is-invalid @enderror" type="file" id="foto_profil" name="foto_profil" accept="image/*">
-                                @error('foto_profil')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-md-8">
-                                <div class="mb-3">
-                                    <label class="form-label fw-bold small text-muted">Nama Lengkap</label>
-                                    <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $user->name) }}" required>
-                                    @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label class="form-label fw-bold small text-muted">NIP</label>
-                                        <input type="text" name="nip" class="form-control" value="{{ old('nip', $user->nip) }}" placeholder="Nomor Induk Pegawai">
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label class="form-label fw-bold small text-muted">No. HP / WhatsApp</label>
-                                        <input type="text" name="no_hp" class="form-control" value="{{ old('no_hp', $user->no_hp) }}" placeholder="Contoh: 08123456789">
-                                    </div>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label fw-bold small text-muted">Email</label>
-                                    <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email', $user->email) }}" required>
-                                    @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                </div>
-
-                                <div class="mb-4">
-                                    <label class="form-label fw-bold small text-muted">Alamat Domisili</label>
-                                    <textarea name="alamat" class="form-control" rows="3" placeholder="Tulis alamat lengkap Anda...">{{ old('alamat', $user->alamat) }}</textarea>
-                                </div>
-
-                                <div class="d-flex justify-content-end">
-                                    <button type="submit" class="btn btn-primary px-4 fw-bold">
-                                        <i class="fas fa-save me-1"></i> Simpan Perubahan
-                                    </button>
-                                </div>
-                            </div>
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        
+                        <div class="col-md-8 order-2 order-md-1 mt-4 mt-md-0">
+                            <table class="table table-borderless table-sm mb-0" style="font-size: 1.05rem;">
+                                <tbody>
+                                    <tr>
+                                        <td width="35%" class="text-muted fw-bold">Nama Lengkap</td>
+                                        <td width="5%">:</td>
+                                        <td class="fw-semibold text-dark">{{ $user->name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted fw-bold">NIP</td>
+                                        <td>:</td>
+                                        <td class="text-dark">{{ $user->nip ?? '-' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted fw-bold">Tempat/Tgl Lahir</td>
+                                        <td>:</td>
+                                        <td class="text-dark">
+                                            {{ $user->tempat_lahir ?? '-' }}, 
+                                            {{ $user->tanggal_lahir ? \Carbon\Carbon::parse($user->tanggal_lahir)->translatedFormat('d F Y') : '-' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted fw-bold">Agama</td>
+                                        <td>:</td>
+                                        <td class="text-dark">{{ $user->agama ?? '-' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted fw-bold">Email</td>
+                                        <td>:</td>
+                                        <td class="text-dark">{{ $user->email }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted fw-bold">Telepon / HP</td>
+                                        <td>:</td>
+                                        <td class="text-dark">{{ $user->no_hp ?? '-' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted fw-bold align-top">Alamat</td>
+                                        <td class="align-top">:</td>
+                                        <td class="text-dark">{{ $user->alamat ?? '-' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
 
-                    </form>
+                        <div class="col-md-4 order-1 order-md-2 text-center">
+                            @if($user->foto_profil)
+                                <img src="{{ asset('storage/' . $user->foto_profil) }}" alt="Foto Profil" class="img-thumbnail shadow-sm" style="width: 180px; height: 180px; object-fit: cover; border-radius: 10px;">
+                            @else
+                                <div class="bg-info text-white d-flex align-items-center justify-content-center shadow-sm mx-auto" 
+                                     style="width: 180px; height: 180px; font-size: 65px; border-radius: 10px; font-weight: bold;">
+                                    {{ strtoupper(substr($user->name, 0, 2)) }}
+                                </div>
+                            @endif
+                        </div>
+
+                    </div>
                 </div>
             </div>
 

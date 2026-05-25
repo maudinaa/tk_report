@@ -35,11 +35,12 @@
             <div class="header-title">
                 <h5 class="mb-0 fw-bold">LAPORAN</h5>
                 <h5 class="mb-0 fw-bold">AKTIVITAS MINGGUAN SISWA</h5>
-                <h5 class="mb-0 fw-bold text-dark">TK Tri Pusoro Rini</h5>
+                <h5 class="mb-0 fw-bold text-dark">TK Tri Pusoro Rini dan TPA-KB Puri Mentari</h5>
             </div>
         </div>
 
         <div class="text-center fw-bold mb-2">Nama : {{ $report->student->nama }}</div>
+        <div class="text-center fw-bold mb-4">Kelas : {{ $report->student->kelas ?? '-' }}</div>
 
         <table class="report-table">
             <tr>
@@ -54,31 +55,21 @@
             </tr>
             <tr>
                 <td colspan="2">
-                    <div class="fw-bold">1. Nilai Agama dan budi Pekerti</div>
-                    <div class="bullet-text">{!! nl2br(e($report->nilai_agama)) !!}</div>
+                    <div class="fw-bold text-center py-1" style="border-bottom: 2px solid #000;">Uraian Laporan</div>
+                    <div class="bullet-text mt-2" style="min-height: 400px; line-height: 1.6;">
+                        {!! nl2br(e($report->uraian_laporan ?? ($report->nilai_agama . "\n" . $report->jati_diri . "\n" . $report->dasar_literasi))) !!}
+                    </div>
                 </td>
             </tr>
             <tr>
-                <td colspan="2">
-                    <div class="fw-bold">2. Jati Diri</div>
-                    <div class="bullet-text">{!! nl2br(e($report->jati_diri)) !!}</div>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <div class="fw-bold">3. Dasar Literasi</div>
-                    <div class="bullet-text">{!! nl2br(e($report->dasar_literasi)) !!}</div>
+                <td colspan="2" class="fst-italic py-1" style="border-top: 2px solid #000; border-bottom: 2px solid #000;">
+                    Keterangan: uraian di atas menyangkut elemen - elemen: Nilai Agama dan Budi Pekerti, Jati Diri (Sosial Emosional dan Fisik), Dasar Literasi (Matematika, Sains dan Teknologi).
                 </td>
             </tr>
             <tr>
                 <td colspan="2">
                     <div class="fw-bold">Masukan Guru :</div>
-                    <div class="masukan-guru">{{ $report->masukan_guru }}</div>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" style="height: 60px;">
-                    <div class="fw-bold">Tanggapan Orangtua:</div>
+                    <div class="masukan-guru">{!! nl2br(e($report->masukan_guru)) !!}</div>
                 </td>
             </tr>
         </table>

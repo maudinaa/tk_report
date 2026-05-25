@@ -39,23 +39,30 @@
                     </div>
                 </div>
 
-                <hr>
-
-                <div class="mb-3">
-                    <label class="form-label fw-bold">1. Nilai Agama dan budi Pekerti</label>
-                    <textarea name="nilai_agama" class="form-control" rows="3" required>{{ old('nilai_agama', $report->nilai_agama) }}</textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-bold">2. Jati Diri</label>
-                    <textarea name="jati_diri" class="form-control" rows="3" required>{{ old('jati_diri', $report->jati_diri) }}</textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-bold">3. Dasar Literasi</label>
-                    <textarea name="dasar_literasi" class="form-control" rows="4" required>{{ old('dasar_literasi', $report->dasar_literasi) }}</textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Masukan Guru</label>
-                    <textarea name="masukan_guru" class="form-control" rows="3" required>{{ old('masukan_guru', $report->masukan_guru) }}</textarea>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered border-secondary mb-0">
+                        <tbody>
+                            <tr>
+                                <td class="bg-white fw-bold text-center py-2" style="border-bottom: 2px solid #000;">Uraian Laporan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-0">
+                                    <textarea name="uraian_laporan" class="form-control border-0" rows="15" placeholder="Tuliskan uraian laporan di sini..." required style="resize: none; border-radius: 0;">{{ old('uraian_laporan', $report->uraian_laporan ?? ($report->nilai_agama . "\n" . $report->jati_diri . "\n" . $report->dasar_literasi)) }}</textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fst-italic bg-light py-2" style="border-top: 2px solid #000; border-bottom: 2px solid #000;">
+                                    Keterangan: uraian di atas menyangkut elemen - elemen: Nilai Agama dan Budi Pekerti, Jati Diri (Sosial Emosional dan Fisik), Dasar Literasi (Matematika, Sains dan Teknologi).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-0">
+                                    <div class="p-2 fw-bold bg-white">Masukan Guru:</div>
+                                    <textarea name="masukan_guru" class="form-control border-0" rows="5" placeholder="Tuliskan masukan guru di sini..." required style="resize: none; border-radius: 0;">{{ old('masukan_guru', $report->masukan_guru) }}</textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
                 <hr>

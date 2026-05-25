@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Sequence Diagram - Sistem Komentar">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Lifeline Headers -->
+        <mxCell id="lf_parent" value="«actor»&#xa;Orang Tua" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_browser" value="«boundary»&#xa;Browser (View)" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="40" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_router" value="«control»&#xa;Router / Middleware" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_ctrl" value="«control»&#xa;CommentController" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_model" value="«entity»&#xa;WeeklyReportComment" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_db" value="«entity»&#xa;Database" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="40" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_guru" value="«actor»&#xa;Guru" style="shape=umlLifeline;perimeter=mxPerimeter.RectanglePerimeter;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="40" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Lifeline Dashed Lines -->
+        <mxCell id="ll_parent" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1" source="lf_parent" target="lf_parent">
+          <mxGeometry x="110" y="100" width="0" height="700" relative="1" as="geometry"><Array as="points"><mxPoint x="110" y="100"/><mxPoint x="110" y="800"/></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Messages - Phase 1: Orang Tua Melihat Laporan -->
+        <mxCell id="sep1" value="1. Orang Tua Membuka Laporan Mingguan" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="1310" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="GET /weekly-reports/history/{id}" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="170" as="sourcePoint"/><mxPoint x="290" y="170" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m1_lbl" value="GET /weekly-reports/history/{id}" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="m1"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <mxCell id="m2" value="route: weekly-reports.history" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="200" as="sourcePoint"/><mxPoint x="495" y="200" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2_lbl" value="route dispatch" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="m2"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <mxCell id="m3" value="history($studentId)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="495" y="230" as="sourcePoint"/><mxPoint x="710" y="230" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3_lbl" value="call WeeklyReportController::history()" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="m3"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <mxCell id="m4" value="WeeklyReport::with(comments)->where(student_id)-&gt;get()" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="710" y="260" as="sourcePoint"/><mxPoint x="930" y="260" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4_lbl" value="query with eager load" style="resizable=0;html=1;align=center;verticalAlign=bottom;" vertex="1" connectable="0" parent="m4"><mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <mxCell id="m5" value="SELECT * FROM weekly_report_comments WHERE weekly_report_id=?" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="930" y="290" as="sourcePoint"/><mxPoint x="1120" y="290" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m6" value="Collection of Comments" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1120" y="320" as="sourcePoint"/><mxPoint x="930" y="320" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m7" value="$reports collection" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="930" y="350" as="sourcePoint"/><mxPoint x="710" y="350" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m8" value="return view(weekly_reports.history, compact(student, reports))" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="710" y="380" as="sourcePoint"/><mxPoint x="290" y="380" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m9" value="Render halaman dengan daftar laporan &amp; komentar" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="410" as="sourcePoint"/><mxPoint x="110" y="410" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Phase 2: Orang Tua Kirim Komentar -->
+        <mxCell id="sep2" value="2. Orang Tua Mengirim Komentar (max 350 karakter)" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="1310" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m10" value="POST /comments/weekly/{id} (message=...)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="490" as="sourcePoint"/><mxPoint x="290" y="490" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m11" value="Forward POST request" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="520" as="sourcePoint"/><mxPoint x="495" y="520" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m12" value="storeWeekly(request, reportId)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="495" y="550" as="sourcePoint"/><mxPoint x="710" y="550" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m13_note" value="validate: message required|max:200" style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="1">
+          <mxGeometry x="630" y="565" width="220" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m14" value="WeeklyReportComment::create([weekly_report_id, student_id, user_id=null, message, is_read=false])" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="710" y="600" as="sourcePoint"/><mxPoint x="930" y="600" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m15" value="INSERT INTO weekly_report_comments ..." style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="930" y="630" as="sourcePoint"/><mxPoint x="1120" y="630" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m16" value="Affected Rows = 1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1120" y="660" as="sourcePoint"/><mxPoint x="930" y="660" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m17" value="Comment Model Instance" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="930" y="690" as="sourcePoint"/><mxPoint x="710" y="690" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m18" value="redirect back() with('success', 'Balasan berhasil dikirim.')" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="710" y="720" as="sourcePoint"/><mxPoint x="110" y="720" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Phase 3: Guru Lihat Notifikasi -->
+        <mxCell id="sep3" value="3. Guru Melihat Notifikasi Komentar Belum Dibaca" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="740" width="1310" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m19" value="Buka halaman riwayat laporan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1280" y="790" as="sourcePoint"/><mxPoint x="495" y="790" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m20" value="count unread where user_id=null AND is_read=false" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="710" y="820" as="sourcePoint"/><mxPoint x="1120" y="820" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m21" value="COUNT = N" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1120" y="850" as="sourcePoint"/><mxPoint x="710" y="850" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m22" value="Render badge notifikasi (N pesan)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="710" y="880" as="sourcePoint"/><mxPoint x="1280" y="880" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

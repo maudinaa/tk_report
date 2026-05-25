@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Activity Diagram - Input Laporan Harian">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Swim Lane Header -->
+        <mxCell id="lane_guru" value="Guru" style="shape=pool;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=1;resizeParent=1;resizeParentMax=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="230" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_system" value="Sistem" style="shape=pool;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=1;resizeParent=1;resizeParentMax=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="260" y="20" width="230" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_db" value="Database" style="shape=pool;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=1;resizeParent=1;resizeParentMax=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="230" height="1100" as="geometry" />
+        </mxCell>
+
+        <!-- Activity Nodes -->
+        <mxCell id="act_start" value="" style="ellipse;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="115" y="60" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_login" value="Login ke Sistem" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="130" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_auth" value="Verifikasi Kredensial" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="130" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_auth" value="Valid?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="200" width="90" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="act_error" value="Tampilkan Pesan Error" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="215" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_dashboard" value="Tampilkan Dashboard Guru" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="300" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_pilih_siswa" value="Pilih Siswa dari Daftar" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="380" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_cek_siswa" value="Validasi Kepemilikan Siswa" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="380" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_milik" value="Milik Guru?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="450" width="90" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="act_403" value="Return 403 Forbidden" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="465" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_form" value="Tampilkan Form Laporan" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="550" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_isi_form" value="Isi Form Laporan Harian" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="620" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_upload" value="Upload Foto / Video URL" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="680" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_submit" value="Submit Form" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="740" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_validate" value="Validasi Input (Rules)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="740" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_valid" value="Valid?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="810" width="90" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="act_back" value="Return ke Form + Error Bag" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="825" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_compress" value="Kompres Gambar (Intervention)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="910" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_save" value="Simpan Record ke DB" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="910" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_redirect" value="Redirect ke Halaman Riwayat" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="980" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_lihat" value="Lihat Riwayat Laporan" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="1040" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_end" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#ffffff;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="115" y="1110" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" source="act_start" target="act_login" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" source="act_login" target="act_auth" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" source="act_auth" target="dec_auth" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" source="dec_auth" target="act_error" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" source="dec_auth" target="act_dashboard" value="Ya" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" source="act_dashboard" target="act_pilih_siswa" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" source="act_pilih_siswa" target="act_cek_siswa" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" source="act_cek_siswa" target="dec_milik" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" source="dec_milik" target="act_403" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" source="dec_milik" target="act_form" value="Ya" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" source="act_form" target="act_isi_form" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" source="act_isi_form" target="act_upload" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" source="act_upload" target="act_submit" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" source="act_submit" target="act_validate" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" source="act_validate" target="dec_valid" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" source="dec_valid" target="act_back" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" source="dec_valid" target="act_compress" value="Ya" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" source="act_compress" target="act_save" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e19" source="act_save" target="act_redirect" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e20" source="act_redirect" target="act_lihat" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e21" source="act_lihat" target="act_end" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e22" source="act_error" target="act_login" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" source="act_back" target="act_isi_form" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -12,6 +12,10 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
         $guruId = Auth::id();
 
         // 1. Hitung Jumlah Siswa asli milik guru yang login
